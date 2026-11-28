@@ -9,7 +9,7 @@ public section
 open Finset
 namespace PalomarExtremal
 /-- Roman's inequality for indexed finite incidence systems. -/
-theorem roman {V I : Type*} [Fintype V] [Fintype I] [DecidableEq V]
+theorem roman {V I : Type*} [Fintype I] [DecidableEq V] [Fintype V]
     (B : I → Finset V) (k r l : ℕ)
     (h : ∀ A : Finset V, A.card = r + 1 → (univ.filter fun i => A ⊆ B i).card ≤ l) :
     (∑ i, (B i).card) * k.choose r + Fintype.card I * k.choose (r + 1) ≤

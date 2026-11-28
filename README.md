@@ -32,7 +32,7 @@ For a small illustration of the equality convention, a rectangle-free two-by-two
 
 ## Reproduction
 
-Use Lean and Mathlib v4.36.0. The manifest pins Mathlib to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and records its transitive dependencies. From the project root run
+Use Lean and Mathlib v4.36.0. The manifest pins Mathlib to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and records its transitive dependencies. From a fresh clone, use `git clone https://github.com/bibek-nagpal/extremal-combinatorics-lean.git` and `cd extremal-combinatorics-lean`. The pinned toolchain is selected automatically by elan. From the project root run
 
 ```sh
 lake exe cache get Mathlib.Combinatorics.SimpleGraph.Extremal.Zarankiewicz Mathlib.Combinatorics.Enumerative.DoubleCounting Mathlib.Combinatorics.Configuration Mathlib.Combinatorics.Design.Defs Mathlib.Data.Finset.Powerset
