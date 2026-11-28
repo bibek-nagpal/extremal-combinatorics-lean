@@ -24,8 +24,7 @@ before cleaning that build area.
 
 The user approved Apache-2.0 for these contributions and requested Bibek Nagpal
 in the Authors field. Each new module has that header and uses Mathlib's
-existing LICENSE. The implementations were generated and revised with OpenAI
-Codex. The proposed PR descriptions disclose this provenance.
+existing LICENSE. See [provenance](../AI_DISCLOSURE.md).
 
 ## Review packet
 

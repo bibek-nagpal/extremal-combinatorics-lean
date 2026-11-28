@@ -27,10 +27,7 @@ degrees. The module's placement and theorem names are proposed for review.
 
 ---
 
-OpenAI Codex generated
-and revised these statements, Lean proofs and this proposed description, and
-performed structural theorem searches and local verification.
-The code is substantially AI-generated and needs the `LLM-generated` label.
+AI-generated using OpenAI Codex for statements, proofs and verification. Apply the `LLM-generated` label.
 
 The accompanying local audit checks the equality hypotheses, a degenerate
 flat case, and transitive axiom dependencies. Final validation results are

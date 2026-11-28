@@ -10,4 +10,4 @@ repository-code: "https://github.com/bibek-nagpal/extremal-combinatorics-lean"
 abstract: >-
   Lean formalizations of Roman's forbidden-rectangle inequality and its equality
   conditions, exact incidence maxima, finite projective-plane extremizers and
-  general design parameter identities. Developed substantially with OpenAI Codex.
+  general design parameter identities.

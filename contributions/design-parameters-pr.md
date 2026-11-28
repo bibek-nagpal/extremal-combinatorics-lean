@@ -38,10 +38,7 @@ identities on Mathlib's existing representation.
 
 ---
 
-OpenAI Codex generated
-and revised the statements, Lean proofs and this proposed description, performed
-public-source overlap searches, and ran local builds and axiom/linter checks.
-The code is substantially AI-generated and needs the `LLM-generated` label.
+AI-generated using OpenAI Codex for statements, proofs and verification. Apply the `LLM-generated` label.
 
 The accompanying local audit exercises the full type signature, singleton
 specialization and transitive axiom dependencies. Final validation results

@@ -1,6 +1,6 @@
 # Extremal Combinatorics in Lean
 
-A standalone Lean 4 and Mathlib development by Bibek Nagpal, with substantial OpenAI Codex assistance. Apache-2.0 licensed. See [AI disclosure](AI_DISCLOSURE.md) and [submission preparation](SUBMISSIONS.md).
+A standalone Lean 4 and Mathlib development by Bibek Nagpal. Apache-2.0 licensed. See [submission preparation](SUBMISSIONS.md).
 
 ## Forbidden rectangles and Zarankiewicz numbers
 
@@ -61,7 +61,7 @@ The contribution audit records the upstream and external overlaps, proposed PR b
 
 Two independent Mathlib review branches and their proposed PR descriptions are
 prepared against the 26 November 2026 upstream snapshot. The packet includes
-Bibek Nagpal attribution, the approved Apache-2.0 headers, AI disclosure,
+Bibek Nagpal attribution, the approved Apache-2.0 headers,
 proof-review notes and a community-discussion brief. [Upstream review packet](contributions/README.md)
 
 Future work includes classifying possible positive slack when an integer maximum attains a rounded bound, and transferring plane witnesses to Mathlib's unoriented graph function. The general design parameter theorem can acquire a short `IsDesign` wrapper once the pending Mathlib API settles.
