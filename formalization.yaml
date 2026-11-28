@@ -1,0 +1,74 @@
+version: "v0.4"
+project:
+  name: "Extremal Combinatorics in Lean"
+  description: >-
+    Classical extremal incidence results including Roman's inequality and equality
+    conditions, Culik's exact many-column formula, finite projective-plane
+    extremizers and arbitrary-strength design parameter identities.
+  authors: ["Bibek Nagpal"]
+  responsible_maintainers: ["Bibek Nagpal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05B05", "05C35"]
+sources:
+  - title: "A Problem of Zarankiewicz"
+    authors: ["Steven Roman"]
+    type: article
+    id: "https://www.sroman.com/matharticles/Zarankiewicz.pdf"
+    relationship: formalizes
+    author_endorsement: not-contacted
+  - title: "Teilweise Lösung eines verallgemeinerten Problems von K. Zarankiewicz"
+    authors: ["Karel Čulík"]
+    type: article
+    id: "https://doi.org/10.4064/ap-3-1-165-168"
+    relationship: formalizes
+    author_endorsement: n/a
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: builds-on
+    note: "Uses existing graphs, incidence systems, projective planes and double counting."
+  - id: "https://github.com/ericwang2004/combinatorial-designs-formalization"
+    relationship: independent
+    note: "Prior BIBD replication equations and a Fano example on another representation."
+status:
+  scope: >-
+    The selected Comparator claim is Roman's general incidence inequality.
+    Further project results include unrounded equality criteria, exact matrix
+    maxima, abstract finite-plane witnesses and design replication identities.
+    Plane existence at every numerical order and general rounded-bound equality
+    classifications are outside the proved scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6-family Codex models", "GPT-6.1-Sol"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean compiler, Mathlib tactics, source search, shell and Git"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local Windows workstation and hosted model inference"
+      prompting_notes: "Autonomous development with explicit fidelity, novelty and axiom audits."
+  spend_usd: "not tracked"
+  notes: "Substantially AI-generated proofs and prose under Bibek Nagpal's direction."
+fidelity:
+  divergences: >-
+    Roman's bound is expressed without division in natural-number arithmetic.
+    Graph freeness is unoriented; the matrix statements fix the parts.
+    Projective-plane constructions assume Mathlib's existing finite-plane class.
+review:
+  status: "machine-checked and self-assessed; independent human review pending"
+  reviewers: ["none"]
+  notes: "See AI_DISCLOSURE.md and verification records for exact check scope."
+alignment:
+  namespace: "PalomarExtremal"
+  statements:
+    - source: "Roman (1975), Theorem 1"
+      lean: "PalomarExtremal.roman"
+      module: "Solution"
+      status: proved
+      note: "Denominator-cleared inequality for indexed finite incidence systems."
+acknowledgements: "Mathlib contributors, Lean developers and OpenAI Codex tooling."

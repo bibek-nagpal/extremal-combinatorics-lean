@@ -1,0 +1,99 @@
+diff --git a/Mathlib.lean b/Mathlib.lean
+index cc64ca80..ba0c7e60 100644
+--- a/Mathlib.lean
++++ b/Mathlib.lean
+@@ -4404,6 +4404,7 @@ public import Mathlib.Data.Nat.Choose.Factorization
+ public import Mathlib.Data.Nat.Choose.Lucas
+ public import Mathlib.Data.Nat.Choose.Multinomial
+ public import Mathlib.Data.Nat.Choose.Sum
++public import Mathlib.Data.Nat.Choose.Support
+ public import Mathlib.Data.Nat.Choose.Vandermonde
+ public import Mathlib.Data.Nat.Count
+ public import Mathlib.Data.Nat.Digits.Defs
+diff --git a/Mathlib/Data/Nat/Choose/Support.lean b/Mathlib/Data/Nat/Choose/Support.lean
+new file mode 100644
+index 00000000..d27bf151
+--- /dev/null
++++ b/Mathlib/Data/Nat/Choose/Support.lean
+@@ -0,0 +1,81 @@
++/-
++Copyright (c) 2026 Bibek Nagpal. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Bibek Nagpal
++-/
++module
++
++public import Mathlib.Data.Nat.Choose.Basic
++
++/-!
++# Supporting lines of binomial coefficients
++
++The first differences of binomial coefficients are monotone. Their supporting
++lines touch at two adjacent integers, with a precise equality criterion when
++the lower index is positive and the supporting degree is at least that index.
++-/
++
++public section
++
++namespace Nat
++
++/-- The line through two consecutive points of a binomial coefficient sequence
++lies below the whole sequence (in a subtraction-free form). -/
++theorem choose_support (x k r : ℕ) :
++    x * k.choose r + k.choose (r + 1) ≤
++      x.choose (r + 1) + k * k.choose r := by
++  rcases le_total k x with h | h
++  · induction x, h using Nat.le_induction with
++    | base => omega
++    | succ x hx ih =>
++      rw [Nat.succ_mul, Nat.choose_succ_succ']
++      have := Nat.choose_le_choose r hx
++      omega
++  · suffices ∀ d, d ≤ k → (k - d) * k.choose r + k.choose (r + 1) ≤
++        (k - d).choose (r + 1) + k * k.choose r by
++      simpa [Nat.sub_sub_self h] using this (k - x) (Nat.sub_le ..)
++    intro d
++    induction d with
++    | zero => simp [Nat.add_comm]
++    | succ d ih =>
++      intro hd
++      have he : k - d = (k - (d + 1)) + 1 := by omega
++      specialize ih (by omega)
++      rw [he, Nat.succ_mul, Nat.choose_succ_succ'] at ih
++      have := Nat.choose_le_choose r (Nat.sub_le k (d + 1))
++      omega
++
++private theorem choose_strict {a b r : ℕ} (hab : a < b) (hr : 0 < r) (hb : r ≤ b) :
++    a.choose r < b.choose r := by
++  obtain ⟨b, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : b ≠ 0)
++  obtain ⟨r, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : r ≠ 0)
++  have hm := Nat.choose_le_choose (r + 1) (show a ≤ b by omega)
++  have hp := Nat.choose_pos (show r ≤ b by omega)
++  rw [Nat.choose_succ_succ']
++  change a.choose (r + 1) < b.choose r + b.choose (r + 1)
++  omega
++
++/-- For positive slope index and base degree at least that index, the binomial
++supporting line meets the sequence at exactly two consecutive integers. -/
++theorem choose_support_eq_iff (x k r : ℕ) (hr : 0 < r) (hk : r ≤ k) :
++    x * k.choose r + k.choose (r + 1) = x.choose (r + 1) + k * k.choose r ↔
++      x = k ∨ x = k + 1 := by
++  constructor
++  · intro h
++    by_cases hx : x < k
++    · have hs := choose_support (x + 1) k r
++      rw [Nat.succ_mul, Nat.choose_succ_succ'] at hs
++      have := choose_strict hx hr hk
++      omega
++    · by_contra! hn
++      obtain ⟨y, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : x ≠ 0)
++      have hs := choose_support y k r
++      rw [Nat.succ_mul, Nat.choose_succ_succ'] at h
++      have := choose_strict (show k < y by omega) hr (show r ≤ y by omega)
++      omega
++  · rintro (rfl | rfl)
++    · omega
++    · rw [Nat.succ_mul, Nat.choose_succ_succ']
++      omega
++
++end Nat

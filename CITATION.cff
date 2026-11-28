@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the pinned repository revision used in your work."
+title: "Extremal Combinatorics in Lean"
+type: software
+authors:
+  - family-names: Nagpal
+    given-names: Bibek
+license: Apache-2.0
+repository-code: "https://github.com/bibek-nagpal/extremal-combinatorics-lean"
+abstract: >-
+  Lean formalizations of Roman's forbidden-rectangle inequality and its equality
+  conditions, exact incidence maxima, finite projective-plane extremizers and
+  general design parameter identities. Developed substantially with OpenAI Codex.

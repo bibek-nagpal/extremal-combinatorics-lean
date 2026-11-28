@@ -1,0 +1,75 @@
+# Verification record
+
+The checks below completed successfully and were reviewed on 26 November 2026.
+The source files in the two build trees were compared by SHA-256 and matched.
+
+| Check | Result |
+| --- | --- |
+| Default build, Lean/Mathlib v4.36.0 | Passed, warnings treated as errors |
+| Build against Mathlib `be2ca7deeab4b502669422006289645bb1a94675`, Lean v4.37.0-rc1 | Passed |
+| Transitive axiom audit on both revisions | Passed for 21 project theorem declarations |
+| Mathlib text style checker on v4.36.0 | Passed |
+| Batteries declaration lint driver on v4.36.0 | Passed |
+| Steiner triple system singleton statement check | Passed on both revisions |
+| Source scan for proof holes, custom axioms, unsafe declarations and native evaluation | No occurrences in the library sources |
+
+The axiom audit accepts only `propext`, `Classical.choice`, and `Quot.sound`.
+It selects declarations by their defining module, which includes project results
+placed in `IncidenceSystem`, `Configuration`, and `SimpleGraph` namespaces.
+Private helper theorems are included.
+
+## Commands
+
+Run from the project root with the pinned toolchain on PATH.
+
+```powershell
+lake build
+lake env lean Audit.lean
+lake build mathlib/lint-style batteries/runLinter
+lake exe lint-style Zarankiewicz
+lake lint -- --no-build Zarankiewicz
+```
+
+The style executable reports that the optional style-exception file is absent
+and treats the exception list as empty. It completed with exit code zero.
+The declaration lint driver reported that linting passed.
+Pool CI and a Mathlib PR review have additional requirements.
+
+## Upstream compatibility
+
+The original development used an isolated compatibility workspace at `.lake/upstream-check`, excluded from this published repository. Its manifest
+pins the audited upstream revision above. Its local toolchain resides in
+`.lake/upstream-check/.elan`. The production manifest continues to pin v4.36.0,
+which also matches the Lean Pool dependency revision examined in the audit.
+
+To reproduce the upstream comparison from a fresh clone, copy the Lean sources
+and Lake configuration into a separate directory, change its Mathlib revision
+to the full commit above and its toolchain to `leanprover/lean4:v4.37.0-rc1`,
+then run `lake update`, fetch the required cache, build and run `Audit.lean`.
+The upstream build was performed one module at a time after concurrent compiler
+processes encountered Windows allocation failures. The final compilation and
+audit completed successfully.
+
+## Resumption
+
+The verified public entry point imports seven implementation modules.
+The graph declarations retain their existing names after moving into
+`Zarankiewicz/Graph.lean`.
+
+The next upstream-facing work is review of the design parameter theorem together
+with PR 41802's balance API. The matching hypothesis currently appears explicitly
+in `replication_mul_choose`. The theorem requires finite carrier and block-index
+sets, permits repeated blocks and supports infinite ambient types.
+An adopter should compare this interface with the then-current PR before adding
+an `IsBalanced` wrapper.
+
+Before external distribution, settle rights-holder attribution and the project's
+permissive license, add the corresponding file headers, and repeat destination CI.
+Before a Mathlib submission, a human contributor must understand the statements,
+proofs and design choices and use the project's required AI disclosure procedure.
+The evidence and proposed contribution boundaries are in `CONTRIBUTION.md`.
+
+The subsequent Mathlib preparation has user approval for Bibek Nagpal attribution
+and Apache-2.0 licensing of the proposed contributions. The new Mathlib modules
+have the corresponding headers. Their latest-revision validation is recorded
+separately in `contributions/VALIDATION.md`.
