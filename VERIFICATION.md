@@ -1,5 +1,32 @@
 # Verification record
 
+## Standalone publication verification, 28 November 2026
+
+The consolidated proof content at commit
+`7fe8c979ac8e13d1330dc431b14486b31794e00c` passed the public Linux workflow.
+The run completed the default build, Audit.lean, both registry modules and
+Comparator with the configured additional nanoda kernel check enabled.
+[Successful run](https://github.com/bibek-nagpal/extremal-combinatorics-lean/actions/runs/46166029966)
+
+The standalone Windows default build also completed successfully (4283 jobs).
+The root metadata passed the upstream formalization.yaml JSON schema validator.
+Citation and workflow YAML parsed successfully. A separate preservation check
+confirmed every original project Lean proof body and both prepared Mathlib patch
+files survived consolidation. The committed source is approximately 115 KiB;
+dependency caches, local Git worktrees and credentials are excluded.
+
+The Linux workflow exposes the installed Lean toolchain bin directory so that
+Comparator can find nanoda_bin. The Solution wrapper preserves the trusted
+statement's precise typeclass binder order. The sandboxed Comparator is
+Linux-specific. Earlier failed CI attempts are retained in GitHub's history;
+the linked run verifies the corrected configuration.
+
+The records below describe the earlier mathematical development and contribution
+checks. Library and registry review/submission are separate from repository
+publication and remain pending approval.
+
+## Development verification
+
 The checks below completed successfully and were reviewed on 26 November 2026.
 The source files in the two build trees were compared by SHA-256 and matched.
 
