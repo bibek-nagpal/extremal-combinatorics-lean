@@ -1,5 +1,9 @@
 name = "Zarankiewicz"
 version = "0.1.0"
+description = "Verified extremal incidence bounds, equality cases and design parameters"
+license = "Apache-2.0"
+keywords = ["math", "combinatorics", "graph-theory", "design-theory"]
+homepage = "https://github.com/bibek-nagpal/extremal-combinatorics-lean"
 defaultTargets = ["Zarankiewicz", "Submission"]
 lintDriver = "batteries/runLinter"
 

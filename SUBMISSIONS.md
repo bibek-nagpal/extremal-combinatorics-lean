@@ -7,7 +7,8 @@ registries require a separate approval.
 
 The repository-proposal route can identify this public repository and a pinned
 commit. The existing Mathlib v4.36.0 pin matches the Pool dependency examined
-in the November 2026 audit. Recheck the destination pin before submission.
+on 28 November 2026. The current Pool toolchain was also v4.36.0.
+Recheck the destination pin before submission.
 The library has Apache-2.0 headers, AI provenance, a public aggregate module,
 verified results and axiom audits.
 
@@ -18,6 +19,7 @@ Those destination-specific changes belong in a separate checkout after the
 maintainers confirm fit. Global novelty and acceptance remain review questions.
 The repository proposal can summarize the results listed in README.md and cite
 AI_DISCLOSURE.md and the verification records.
+The proposed repository-import text is in contributions/lean-pool-proposal.md.
 [Pool contribution guide](https://github.com/LeanPool/lean-pool/blob/main/CONTRIBUTING.md)
 
 ## Palomar

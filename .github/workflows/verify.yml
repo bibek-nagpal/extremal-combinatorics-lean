@@ -13,5 +13,7 @@ jobs:
           test: false
       - run: lake env lean Audit.lean
       - run: lake build Challenge Solution
+      - name: Expose bundled kernel checkers
+        run: echo "$(dirname "$(elan which lean)")" >> "$GITHUB_PATH"
       - run: sudo apt-get update && sudo apt-get install -y bubblewrap
       - run: lake comparator --config comparator.json
