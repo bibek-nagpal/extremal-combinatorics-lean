@@ -1,0 +1,22 @@
+name: Palomar preflight
+on:
+  workflow_dispatch:
+    inputs:
+      source_commit:
+        description: Full immutable source commit
+        required: true
+        default: a7c639d9b083a58e3743c27479ecb1af078c3066
+        type: string
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: bibek-nagpal/extremal-combinatorics-lean
+      commit: ${{ inputs.source_commit }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: extremal0001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
