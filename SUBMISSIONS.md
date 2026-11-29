@@ -48,6 +48,9 @@ The metadata describes the entire project,
 while the selected Comparator claim covers Roman's inequality. Other project
 results retain their separate Lean verification and audits.
 Palomar intake was completed on 29 November 2026 as submission `3fg1xin59q90`.
+Palomar's own [verification run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46241660577)
+completed successfully. The latest checked status on 29 November 2026 is
+`awaiting-review`; no editorial review was available at that check.
 The agent authentication artifacts were removed after successful verification.
 The submission credential is stored locally using Windows account encryption
 under the ignored `.lake` directory; it is absent from the public repository.
