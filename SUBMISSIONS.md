@@ -1,7 +1,8 @@
 # Submission preparation
 
-Publication of this repository is authorized. Submissions to libraries and
-registries require a separate approval.
+The maintainer authorized Lean Pool and Palomar submissions on 29 November
+2026. Mathlib submission is deferred. No acceptance or registration is implied
+by a submission.
 
 ## Lean Pool
 
@@ -19,7 +20,10 @@ Those destination-specific changes belong in a separate checkout after the
 maintainers confirm fit. Global novelty and acceptance remain review questions.
 The repository proposal can summarize the results listed in README.md and cite
 AI_DISCLOSURE.md and the verification records.
-The proposed repository-import text is in contributions/lean-pool-proposal.md.
+The repository proposal was submitted as
+[Lean Pool issue 1080](https://github.com/LeanPool/lean-pool/issues/1080), selecting
+commit `a7c639d9b083a58e3743c27479ecb1af078c3066`.
+The submitted text is in contributions/lean-pool-proposal.md.
 [Pool contribution guide](https://github.com/LeanPool/lean-pool/blob/main/CONTRIBUTING.md)
 
 ## Palomar
@@ -31,10 +35,20 @@ the checked incidence argument. Solution uses the substantive project theorem.
 Both are fully proved, avoiding deliberate proof holes in the public repository.
 The Challenge is a trusted statement surface and should receive human review.
 
-Submit the public repository and a full immutable commit SHA together with
-comparator.json only after approval. The metadata describes the entire project,
+The maintainer confirmed commit
+`a7c639d9b083a58e3743c27479ecb1af078c3066`, root configuration `comparator.json`,
+and their relationship as responsible author or maintainer.
+The full official mechanical preflight is
+[run 46240942424](https://github.com/bibek-nagpal/extremal-combinatorics-lean/actions/runs/46240942424).
+Its result must be checked before intake. The reusable verifier is pinned to
+`351a8fde2398f75215fc3e4ada37061d0ef4f151`; its caller is committed separately
+from the immutable mathematical snapshot.
+The metadata describes the entire project,
 while the selected Comparator claim covers Roman's inequality. Other project
 results retain their separate Lean verification and audits.
+Permanent registration requires the maintainer to read the resulting private
+review and explicitly authorize publishing it. Credentials and private review
+material must not be committed to this repository.
 [Palomar requirements](https://palomar-registry.org/how-to-submit)
 
 ## Other destinations
@@ -44,5 +58,5 @@ patches, proposed descriptions, overlap evidence and a human-discussion brief.
 Coordinate with the open design PR participants before submitting.
 Reservoir is a suitable package-discovery destination for this Lake project.
 Palomar, Lean Pool and Mathlib require substantive review beyond a local build.
-No registry or library submission has been made.
+Lean Pool review and Palomar preparation are tracked above.
 [Reservoir](https://reservoir.lean-lang.org/)

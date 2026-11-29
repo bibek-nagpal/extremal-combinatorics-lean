@@ -23,7 +23,7 @@ the linked run verifies the corrected configuration.
 
 The records below describe the earlier mathematical development and contribution
 checks. Library and registry review/submission are separate from repository
-publication and remain pending approval.
+publication. Current submission status is recorded in SUBMISSIONS.md.
 
 ## Development verification
 
@@ -90,8 +90,8 @@ sets, permits repeated blocks and supports infinite ambient types.
 An adopter should compare this interface with the then-current PR before adding
 an `IsBalanced` wrapper.
 
-Before external distribution, settle rights-holder attribution and the project's
-permissive license, add the corresponding file headers, and repeat destination CI.
+Attribution and Apache-2.0 licensing have been approved and applied. Repeat
+destination CI when preparing a library port.
 Before a Mathlib submission, a human contributor must understand the statements,
 proofs and design choices and use the project's required AI disclosure procedure.
 The evidence and proposed contribution boundaries are in `CONTRIBUTION.md`.
