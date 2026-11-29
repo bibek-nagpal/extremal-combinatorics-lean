@@ -49,14 +49,17 @@ while the selected Comparator claim covers Roman's inequality. Other project
 results retain their separate Lean verification and audits.
 Palomar intake was completed on 29 November 2026 as submission `3fg1xin59q90`.
 Palomar's own [verification run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46241660577)
-completed successfully. The latest checked status on 29 November 2026 is
-`awaiting-review`; no editorial review was available at that check.
+completed successfully. The editorial review is available (`review-ready`).
+After seeing the review, the maintainer approved permanent registration on
+29 November 2026. The registration endpoint acknowledged that request, and
+the submission history records it. Registry publication remains pending;
+no registry permalink has yet been returned.
 The agent authentication artifacts were removed after successful verification.
 The submission credential is stored locally using Windows account encryption
 under the ignored `.lake` directory; it is absent from the public repository.
-Permanent registration requires the maintainer to read the resulting private
-review and explicitly authorize publishing it. Credentials and private review
-material must not be committed to this repository.
+Credentials and private review material must not be committed to this repository
+before registration. Registration consent applies to the exact review shown
+to the maintainer; a changed review requires renewed approval.
 [Palomar requirements](https://palomar-registry.org/how-to-submit)
 
 ## Other destinations
