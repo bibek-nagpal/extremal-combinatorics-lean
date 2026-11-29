@@ -1,5 +1,17 @@
 # Verification record
 
+## Palomar mechanical preflight, 29 November 2026
+
+The complete official reusable workflow passed for source commit
+`a7c639d9b083a58e3743c27479ecb1af078c3066` and `comparator.json`.
+[Run and downloadable mechanical report](https://github.com/bibek-nagpal/extremal-combinatorics-lean/actions/runs/46240942424)
+The report records `status: pass`, with no errors or warnings. It identifies
+`PalomarExtremal.roman`, the standard three permitted axioms, and the bundled
+NanoDa and verified Con-Ron checkers. All 13 committed Lean files passed the
+module-header and line-limit checks. The workflow revision is
+`351a8fde2398f75215fc3e4ada37061d0ef4f151`, using `palomar-standard-v1`.
+This is mechanical verification; editorial review and registration are separate.
+
 ## Standalone publication verification, 28 November 2026
 
 The consolidated proof content at commit

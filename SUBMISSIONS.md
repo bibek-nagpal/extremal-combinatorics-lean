@@ -40,12 +40,17 @@ The maintainer confirmed commit
 and their relationship as responsible author or maintainer.
 The full official mechanical preflight is
 [run 46240942424](https://github.com/bibek-nagpal/extremal-combinatorics-lean/actions/runs/46240942424).
-Its result must be checked before intake. The reusable verifier is pinned to
+The downloaded mechanical report records `status: pass`, no errors and no
+warnings. The reusable verifier is pinned to
 `351a8fde2398f75215fc3e4ada37061d0ef4f151`; its caller is committed separately
 from the immutable mathematical snapshot.
 The metadata describes the entire project,
 while the selected Comparator claim covers Roman's inequality. Other project
 results retain their separate Lean verification and audits.
+Palomar intake was completed on 29 November 2026 as submission `3fg1xin59q90`.
+The agent authentication artifacts were removed after successful verification.
+The submission credential is stored locally using Windows account encryption
+under the ignored `.lake` directory; it is absent from the public repository.
 Permanent registration requires the maintainer to read the resulting private
 review and explicitly authorize publishing it. Credentials and private review
 material must not be committed to this repository.
