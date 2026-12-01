@@ -24,6 +24,11 @@ The repository proposal was submitted as
 [Lean Pool issue 1080](https://github.com/LeanPool/lean-pool/issues/1080), selecting
 commit `a7c639d9b083a58e3743c27479ecb1af078c3066`.
 The submitted text is in contributions/lean-pool-proposal.md.
+Accepted and imported through [PR 1085](https://github.com/LeanPool/lean-pool/pull/1085),
+merged on 29 November 2026 as `02d8d044b2bb3cab70f902df0ee53842887253f7`.
+The Pool's `LeanPool/projects/zarankiewicz.yaml` credits Bibek Nagpal, records
+AI provenance and marks the project verified. The maintainer port includes
+API and performance improvements; the standalone sources remain preserved.
 [Pool contribution guide](https://github.com/LeanPool/lean-pool/blob/main/CONTRIBUTING.md)
 
 ## Palomar
@@ -52,8 +57,14 @@ Palomar's own [verification run](https://github.com/PalomarRegistry/PalomarSubmi
 completed successfully. The editorial review is available (`review-ready`).
 After seeing the review, the maintainer approved permanent registration on
 29 November 2026. The registration endpoint acknowledged that request, and
-the submission history records it. Registry publication remains pending;
-no registry permalink has yet been returned.
+the submission history records it. Registration completed on 29 November 2026.
+The public entry is [PALOMAR-2026-11-29-000064, version 1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000064&version=1).
+This was confirmed from the submission API and public registry record on
+1 December 2026. The selected verified claim is `PalomarExtremal.roman`;
+registration covers that Comparator claim rather than independently checking
+every theorem described in the project abstract. The automated editorial
+review identified no blocking problems and no warnings. Registration is a
+registry record, not journal acceptance or human peer review.
 The agent authentication artifacts were removed after successful verification.
 The submission credential is stored locally using Windows account encryption
 under the ignored `.lake` directory; it is absent from the public repository.
